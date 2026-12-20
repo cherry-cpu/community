@@ -1,0 +1,9 @@
+.git
+.github
+mobile
+src
+target/*.original
+target/test-classes
+target/surefire-reports
+docs
+specs

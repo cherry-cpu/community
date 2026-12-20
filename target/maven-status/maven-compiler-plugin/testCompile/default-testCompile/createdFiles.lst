@@ -1,0 +1,8 @@
+com\praveen\community\bulk\service\BulkPurchaseServiceTest.class
+com\praveen\community\tenant\TenantContextFilterTest$TenantContextValue.class
+com\praveen\community\poll\service\PollServiceTest.class
+com\praveen\community\tenant\TenantContextFilterTest.class
+com\praveen\community\rewards\service\RewardServiceTest.class
+com\praveen\community\marketplace\service\MarketplaceServiceTest.class
+com\praveen\community\auth\service\AuthenticationServiceTest.class
+com\praveen\community\tenant\TenantContextTest.class

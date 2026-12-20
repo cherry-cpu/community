@@ -1,0 +1,4 @@
+package com.praveen.community.carpool.entity;
+import lombok.Getter; import lombok.Setter; import jakarta.persistence.*; import java.time.Instant; import java.util.UUID;
+@Getter @Setter @Entity @Table(name="car_pool_rides")
+public class CarPoolRide { @Id @GeneratedValue(strategy=GenerationType.AUTO) private UUID id; @Column(name="tenant_id",nullable=false,updatable=false) private UUID tenantId; @Column(name="driver_id",nullable=false,updatable=false) private UUID driverId; @Column(nullable=false,length=160) private String origin; @Column(nullable=false,length=160) private String destination; @Column(name="departure_at",nullable=false) private Instant departureAt; @Column(name="seat_capacity",nullable=false) private int seatCapacity; @Column(name="seats_available",nullable=false) private int seatsAvailable; @Enumerated(EnumType.STRING) @Column(nullable=false,length=20) private RideStatus status; @Column(nullable=false) private Instant createdAt; }

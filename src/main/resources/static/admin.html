@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Community Admin Dashboard</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="admin.html"><span class="brand-mark small">VC</span> Community Admin</a>
+    <div class="topbar-actions"><span id="tenant-label" class="muted"></span><button id="logout" class="button ghost">Sign out</button></div>
+  </header>
+  <main class="layout">
+    <section class="hero">
+      <div><p class="eyebrow">Operations overview</p><h1>Good morning, community team.</h1><p class="muted">Monitor collections, activity, community people, and multi-community status.</p></div>
+      <button id="refresh" class="button secondary">Refresh data</button>
+    </section>
+    <p id="dashboard-error" class="error" role="alert"></p>
+    <section class="metric-grid">
+      <article class="metric-card"><span>Income</span><strong id="income">—</strong><small>Selected period</small></article>
+      <article class="metric-card"><span>Collections</span><strong id="collections">—</strong><small>Contributions received</small></article>
+      <article class="metric-card"><span>Outstanding dues</span><strong id="dues">—</strong><small>Maintenance bills</small></article>
+      <article class="metric-card accent"><span>Community savings</span><strong id="savings">—</strong><small>Bulk purchases</small></article>
+    </section>
+    <section class="content-grid">
+      <article class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">Financial dashboard</p><h2>Reporting period</h2></div><div class="date-fields"><input id="from" type="date"><input id="to" type="date"><button id="load-report" class="button primary">Apply</button></div></div>
+        <div class="summary-row"><span>Event spending</span><strong id="event-spending">—</strong></div>
+        <div class="summary-row"><span>Total expenses</span><strong id="expenses">—</strong></div>
+      </article>
+      <article class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">Rewards</p><h2>Catalog</h2></div><a href="swagger-ui.html" class="text-link">API docs</a></div>
+        <div id="rewards" class="list"><p class="muted">Loading rewards…</p></div>
+      </article>
+    </section>
+
+    <section class="panel" style="margin-top:24px;">
+      <div class="panel-heading">
+        <div><p class="eyebrow">Community directory</p><h2>Manage community people</h2></div>
+      </div>
+      <form id="person-form" class="stack" style="margin-top:0;margin-bottom:20px;">
+        <input id="person-id" type="hidden">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;">
+          <label>Full Name<input id="person-name" type="text" required minlength="2"></label>
+          <label>Email<input id="person-email" type="email" required></label>
+          <label>Mobile<input id="person-phone" type="text" required pattern="^\+?[0-9\s\-()]{7,20}$"></label>
+          <label>Villa (optional)<input id="person-villa" type="text" placeholder="e.g. A-101"></label>
+          <label>Role
+            <select id="person-role" style="width:100%;border:1px solid #d7e2da;border-radius:10px;padding:12px 13px;font:inherit;background:#fff;">
+              <option value="RESIDENT">RESIDENT</option>
+              <option value="SECURITY">SECURITY</option>
+              <option value="VENDOR">VENDOR</option>
+              <option value="COMMUNITY_ADMIN">COMMUNITY_ADMIN</option>
+              <option value="TENANT">TENANT</option>
+            </select>
+          </label>
+          <label>Password<input id="person-password" type="password" placeholder="Min 6 chars (required on add)"></label>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <button id="person-submit" class="button primary" type="submit">Add person</button>
+          <button id="person-cancel" class="button ghost" type="button" style="display:none;">Cancel edit</button>
+          <span id="person-msg" class="muted"></span>
+        </div>
+      </form>
+      <div id="people-list" class="list"><p class="muted">Loading people…</p></div>
+    </section>
+
+    <section id="super-admin-panel" class="panel" style="margin-top:24px;display:none;">
+      <div class="panel-heading">
+        <div><p class="eyebrow">Super Admin</p><h2>All communities & filter</h2></div>
+        <div class="date-fields">
+          <select id="community-filter" style="border:1px solid #d7e2da;border-radius:10px;padding:9px 12px;font:inherit;background:#fff;">
+            <option value="">All communities</option>
+          </select>
+        </div>
+      </div>
+      <div id="super-communities" class="list" style="margin-bottom:16px;"></div>
+      <div id="super-details" class="list"></div>
+    </section>
+  </main>
+  <script src="admin.js"></script>
+</body>
+</html>
